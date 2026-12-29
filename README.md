@@ -2,25 +2,25 @@
 
 <p align="center"><strong>Find expensive sessions. Spot repeated work. See what each quota point bought you.</strong></p>
 <p align="center">Local dashboard &nbsp; · &nbsp; Command line &nbsp; · &nbsp; Zero npm dependencies &nbsp; · &nbsp; MIT</p>
-<p align="center"><a href="#quick-start">Quick start</a> &nbsp; / &nbsp; <a href="docs/tour.webm">Watch the tour</a> &nbsp; / &nbsp; <a href="docs/providers.md">Supported formats</a> &nbsp; / &nbsp; <a href="docs/methodology.md">Methodology</a></p>
+<p align="center"><a href="https://github.com/Headless012/QuotaTruth/releases/download/v1.0.0-rc.2/QuotaTruth-1.0.0-rc.2.zip"><strong>Download RC2</strong></a> &nbsp; / &nbsp; <a href="#quick-start">Quick start</a> &nbsp; / &nbsp; <a href="docs/tour.webm">Watch the tour</a> &nbsp; / &nbsp; <a href="docs/providers.md">Supported formats</a> &nbsp; / &nbsp; <a href="docs/methodology.md">Methodology</a></p>
 
 ![Dark dashboard with daily token counts and the remaining five-hour Codex quota. Synthetic demo data.](docs/overview.png)
 
 QuotaTruth reads coding-agent logs on your machine. Pick a spike in the chart, find the sessions behind it, then check whether the agent repeated a search, lost cache reuse or pulled in a large tool result. No API key, account connection or paid inference is needed.
 
-> **Release candidate 1.0.0-rc.2** · 32 tests passed locally on Windows using synthetic data. Live provider exports, macOS and Linux still need validation. [Test report](TEST_REPORT.md) · [Known limits](ROADMAP.md)
+> **[Release candidate 1.0.0-rc.2](https://github.com/Headless012/QuotaTruth/releases/tag/v1.0.0-rc.2)** · [32 tests passed on Windows, macOS and Linux](https://github.com/Headless012/QuotaTruth/actions/runs/52588541431) with synthetic data. Live logs and native launchers still need validation. [Test report](TEST_REPORT.md) · [Known limits](ROADMAP.md)
 
 ## Quick start
 
 With [Node.js 24.15+](https://nodejs.org/) installed, try the dashboard with synthetic activity first.
 
 ```sh
-git clone https://github.com/Headless012/QuotaTruth.git
+git clone --branch v1.0.0-rc.2 https://github.com/Headless012/QuotaTruth.git
 cd QuotaTruth
 node bin/quotatruth.js desktop --demo
 ```
 
-**Prefer a ZIP?** [Download the source](https://github.com/Headless012/QuotaTruth/archive/refs/heads/main.zip), extract it and open **Demo.cmd** on Windows. The demo leaves your logs untouched. [Light theme](docs/light.png) · [Mobile layout](docs/mobile.png)
+**Prefer a ZIP?** [Download RC2](https://github.com/Headless012/QuotaTruth/releases/download/v1.0.0-rc.2/QuotaTruth-1.0.0-rc.2.zip), extract it and open **Demo.cmd** on Windows. The demo leaves your logs untouched. [Light theme](docs/light.png) · [Mobile layout](docs/mobile.png)
 
 ### Run your first local audit
 
