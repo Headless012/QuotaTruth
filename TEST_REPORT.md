@@ -22,8 +22,12 @@ Run `npm run check`, `npm test` and `npm run ui`. Set QT_BROWSER to the full pat
 
 ## Remaining verification
 
-The Windows test environment denied creation of a junction, so the link test simulated its file attribute. Browser startup with normal child-process isolation failed in this environment. A temporary test-only invocation used a fresh headless shell inside the host sandbox with its own sandbox disabled and external hostname resolution blocked. The shipped scripts do not disable the browser sandbox. Native window launching and OS integration, a real junction, production exports, a public TLS proxy and Linux/macOS runs remain unverified. CI is configured but has not run on GitHub. Registry DNS was unavailable. No claim is made about npm ownership or availability.
+The Windows test environment denied creation of a junction, so the link test simulated its file attribute. Browser startup with normal child-process isolation failed in this environment. A temporary test-only invocation used a fresh headless shell inside the host sandbox with its own sandbox disabled and external hostname resolution blocked. The shipped scripts do not disable the browser sandbox. Native window launching and OS integration, a real junction, production exports, and a public TLS proxy remain unverified. Registry DNS was unavailable. No claim is made about npm ownership or availability.
 
 ## RC2 interface checks
 
 Repeated the isolated browser run with a fresh profile. Verified dark default, light switch and return to dark, output filter, 30-day range, quota window selection, mobile chart scale and unbroken gauge label, plus all 11 views and the existing interaction checks. Only the demo and test fixtures were used. The runtime figures above are the original RC1 measurements.
+
+## RC2 on GitHub Actions
+
+[Windows, macOS and Ubuntu](https://github.com/Headless012/QuotaTruth/actions/runs/52588541431) each passed all 32 automated tests with zero skips. This run used the RC2 source plus the publishing workflow. The tests use synthetic data. Live provider exports and native launcher behavior still need hands-on validation.
