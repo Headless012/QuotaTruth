@@ -1,0 +1,70 @@
+name: Publish QuotaTruth RC2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/rc2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'Headless012/QuotaTruth' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    env:
+      TARGET: 5a7b323e8c43d9c28b8225b1b66412a59589370a
+      TAG: v1.0.0-rc.2
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 5a7b323e8c43d9c28b8225b1b66412a59589370a
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify the exact reviewed source and build offline
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          test "$(git rev-parse HEAD^{tree})" = c02676905a7f79360eae1a6b83233c6ca793da1a
+          node scripts/check.mjs
+          node --test
+          git archive --prefix=QuotaTruth-1.0.0-rc.2/ --format=zip -o QuotaTruth-1.0.0-rc.2.zip HEAD
+          npm pack --ignore-scripts --offline
+          sha256sum QuotaTruth-1.0.0-rc.2.zip quotatruth-1.0.0-rc.2.tgz > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish and verify the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## Where did your AI quota go?
+
+          Inspect coding-agent activity locally, trace repeated work to individual sessions and compare matched quota windows. No provider credentials or paid requests are needed for the demo.
+
+          ### Try the dashboard
+          1. Install Node.js 24.15 or newer and extract **QuotaTruth-1.0.0-rc.2.zip**.
+          2. Open **Demo.cmd** on Windows or run `node bin/quotatruth.js desktop --demo`.
+          3. Remove `--demo` when you want to inspect your own local history.
+
+          The optional **.tgz** installs the CLI offline. Use **SHA256SUMS.txt** to verify either package.
+
+          ### What to test
+          - Codex and Claude Code session history, cache reuse and tool activity.
+          - Gemini CLI, OpenCode, Cursor and Copilot SDK imports where supported.
+          - Seven offline grading tasks and Quota Radar with explicit uncertainty.
+
+          **Pre-release limitations** — The automated tests use synthetic fixtures. Live account formats and native launcher behavior need further validation. Meter comparisons cannot prove a hidden allowance change.
+
+          [Compatibility](https://github.com/Headless012/QuotaTruth/blob/v1.0.0-rc.2/docs/providers.md) · [Methodology](https://github.com/Headless012/QuotaTruth/blob/v1.0.0-rc.2/docs/methodology.md) · [Report a bug with invented data](https://github.com/Headless012/QuotaTruth/issues/new/choose)
+          NOTES
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$TARGET" --prerelease --title "QuotaTruth 1.0.0 RC2 · Local AI usage audits" --notes-file "$RUNNER_TEMP/notes.md" QuotaTruth-1.0.0-rc.2.zip quotatruth-1.0.0-rc.2.tgz SHA256SUMS.txt
+          fi
+          gh release view "$TAG" --json url,isPrerelease,isDraft,assets --jq '{url,isPrerelease,isDraft,assets:[.assets[].name]}'
+          gh release view "$TAG" --json isPrerelease,isDraft,assets | jq -e '.isPrerelease and (.isDraft|not) and (.assets|length == 3)'
+          test "$(gh api repos/Headless012/QuotaTruth/commits/$TAG --jq .sha)" = "$TARGET"
