@@ -1,0 +1,2 @@
+Date,Kind,Model,Max Mode,Input (w/ Cache Write),Input (w/o Cache Write),Cache Read,Output Tokens,Total Tokens,Cost
+"2026-03-18T13:00:00Z","private","claude-sonnet-4-5","No",10,8,7,9,34,$0.02

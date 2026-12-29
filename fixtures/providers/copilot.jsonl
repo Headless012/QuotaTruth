@@ -1,0 +1,2 @@
+{"type":"session.start","data":{"sessionId":"private"}}
+{"timestamp":"2026-03-19T13:00:00Z","type":"assistant.usage","id":"private","data":{"inputTokens":90,"outputTokens":11,"cacheReadTokens":8,"reasoningTokens":6,"model":"gpt-5"}}

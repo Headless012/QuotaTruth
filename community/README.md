@@ -1,0 +1,10 @@
+# Optional observatory
+
+Run `node community/server.js` on a dedicated host with Node 24.15+. This service uses only the Node runtime and the two files in this folder. It listens on 127.0.0.1:8787. Set PORT and QT_DATABASE to override. Use a private writable directory and restrict the SQLite file to the service account. No hosted instance is configured.
+
+For public use put a TLS reverse proxy on the same host, set QT_TRUST_LOCAL_PROXY=1 and **overwrite** X-Real-IP with the actual client IP. Never forward a user-supplied value. Restrict local access to trusted processes. Set upstream rate, body and time limits and disable access logs. Behind a proxy without this configuration all clients appear as one. Back up or expire the database under your retention policy. The database holds the monthly network tags and their server secret. Treat it as sensitive. The server sees the connection IP and stores an HMAC of month and IP for duplicate control. This is pseudonymous. Operators should publish a contact address, retention policy and deletion process before accepting reports.
+
+- GET /v1/summary returns monthly groups of at least 20 distinct network tags per task and workflow. Median band 2 means (1000, 2000] tokens. Completion uses a 95% Wilson score interval. It says nothing about hidden plan capacity.
+- POST /v1/reports accepts the exact five fields shown by `quotatruth community --preview`. Canonical field types and enums live in protocol.js. One record per address, UTC month, workflow and task. Duplicate returns 409. 20 requests/minute/address. NAT may merge people. Network changes may allow repeat submissions. No identity or model verification. Open participation and voluntary selection preclude global rankings.
+
+Only the explicit CLI submit command makes an outbound request. It sends JSON to the chosen HTTPS origin with standard transport metadata. Redirects fail closed. Inspect the preview each time. Deleting your local history cannot recall a submitted report. To erase a deployment stop it and remove its dedicated database and backups.

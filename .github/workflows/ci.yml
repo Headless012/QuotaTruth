@@ -1,0 +1,34 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --offline --ignore-scripts --no-audit
+      - run: npm run check
+      - run: npm test
+      - run: node bin/quotatruth.js scan --demo
+      - run: npm pack --offline
+      - name: Test packaged command in a disposable prefix
+        shell: bash
+        run: |
+          npm install --prefix .tmp/install --offline --ignore-scripts --no-audit ./quotatruth-*.tgz
+          node .tmp/install/node_modules/quotatruth/bin/quotatruth.js scan --root fixtures/providers
+          npm uninstall --prefix .tmp/install --offline --ignore-scripts --no-audit quotatruth
+      - name: Smoke test browser
+        if: runner.os == 'Windows'
+        run: node scripts/browser.mjs

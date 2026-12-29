@@ -1,0 +1,1 @@
+{"info":{"id":"private"},"messages":[{"info":{"id":"private","sessionID":"private","role":"assistant","time":{"created":1774036800000},"path":{"cwd":"private"},"tokens":{"input":14,"output":2,"reasoning":3,"cache":{"read":13,"write":1}},"modelID":"gpt-5"}}]}

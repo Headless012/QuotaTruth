@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="232" viewBox="0 0 1200 232">
+  <title>QuotaTruth — Where did your AI quota go?</title>
+  <rect width="1200" height="232" rx="18" fill="#0b1012"/>
+  <defs>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#263832"/></pattern>
+    <linearGradient id="fade" x2="0" y2="1"><stop stop-color="#71e8ba" stop-opacity=".35"/><stop offset="1" stop-color="#71e8ba" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path fill="url(#grid)" d="M624 0H1200V232H624z"/>
+  <g transform="translate(49 55) scale(2.35)" fill="none">
+    <path d="M25 21a12 12 0 1 0-5.8 5" stroke="#7be9bf" stroke-width="5"/>
+    <path d="M10 19v-5m5 5v-9m4 10 9 9" stroke="#f3f6f5" stroke-width="3.3"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#f3f6f5">
+    <text x="142" y="115" font-size="76" font-weight="700" letter-spacing="-4">QuotaTruth</text>
+    <text x="50" y="176" font-size="34" fill="#c6d6d1">Where did your AI quota go?</text>
+  </g>
+  <path d="M590 178 C665 178 645 100 706 100 S759 159 790 159 S829 49 883 49 S931 133 974 133 S1013 77 1055 77 S1105 105 1159 105 V220 H590Z" fill="url(#fade)"/>
+  <path d="M590 178 C665 178 645 100 706 100 S759 159 790 159 S829 49 883 49 S931 133 974 133 S1013 77 1055 77 S1105 105 1159 105" fill="none" stroke="#7be9bf" stroke-width="4"/>
+  <circle cx="1159" cy="105" r="9" stroke="#0b1012" stroke-width="4" fill="#7be9bf"/>
+  <g transform="translate(883,49)" stroke="#7be9bf" stroke-width="2"><path transform="rotate(0)" d="M0 -39v10"/><path transform="rotate(10)" d="M0 -34v5"/><path transform="rotate(20)" d="M0 -34v5"/><path transform="rotate(30)" d="M0 -39v10"/><path transform="rotate(40)" d="M0 -34v5"/><path transform="rotate(50)" d="M0 -34v5"/><path transform="rotate(60)" d="M0 -39v10"/><path transform="rotate(70)" d="M0 -34v5"/><path transform="rotate(80)" d="M0 -34v5"/><path transform="rotate(90)" d="M0 -39v10"/><path transform="rotate(100)" d="M0 -34v5"/><path transform="rotate(110)" d="M0 -34v5"/><path transform="rotate(120)" d="M0 -39v10"/><path transform="rotate(130)" d="M0 -34v5"/><path transform="rotate(140)" d="M0 -34v5"/><path transform="rotate(150)" d="M0 -39v10"/><path transform="rotate(160)" d="M0 -34v5"/><path transform="rotate(170)" d="M0 -34v5"/><path transform="rotate(180)" d="M0 -39v10"/><path transform="rotate(190)" d="M0 -34v5"/><path transform="rotate(200)" d="M0 -34v5"/><path transform="rotate(210)" d="M0 -39v10"/><path transform="rotate(220)" d="M0 -34v5"/><path transform="rotate(230)" d="M0 -34v5"/><path transform="rotate(240)" d="M0 -39v10"/><path transform="rotate(250)" d="M0 -34v5"/><path transform="rotate(260)" d="M0 -34v5"/><path transform="rotate(270)" d="M0 -39v10"/><path transform="rotate(280)" d="M0 -34v5"/><path transform="rotate(290)" d="M0 -34v5"/><path transform="rotate(300)" d="M0 -39v10"/><path transform="rotate(310)" d="M0 -34v5"/><path transform="rotate(320)" d="M0 -34v5"/><path transform="rotate(330)" d="M0 -39v10"/><path transform="rotate(340)" d="M0 -34v5"/><path transform="rotate(350)" d="M0 -34v5"/></g>
+</svg>

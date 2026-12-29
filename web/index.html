@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <title>QuotaTruth</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <button id="veil" aria-label="Close navigation" tabindex="-1" hidden></button>
+  <aside id="rail" aria-label="Sidebar">
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M25 21a12 12 0 1 0-5.8 5" stroke="var(--accent)" stroke-width="5"/><path d="M10 19v-5m5 5v-9m4 10 9 9" stroke="currentColor" stroke-width="3.3"/></svg>QuotaTruth
+      <button id="close" class="icon-only mobile" aria-label="Close navigation"></button>
+    </div>
+    <nav id="nav" aria-label="Main"></nav>
+    <footer>
+      <button id="theme"></button>
+      <div class="private"><span class="dot"></span> Local only</div>
+    </footer>
+  </aside>
+  <main>
+    <header>
+      <button id="menu" class="icon-only mobile" aria-label="Open navigation" aria-controls="rail" aria-expanded="false"></button>
+      <div class="scope" id="scope">Connecting…</div>
+      <span class="demo" id="demo" hidden>Demo data</span>
+      <span class="spacer"></span>
+      <button id="refresh" class="icon-only" aria-label="Refresh data" title="Refresh data" disabled></button>
+      <button id="export" class="primary" aria-label="Export report" title="Export Markdown report" disabled></button>
+    </header>
+    <div id="notice" role="alert" hidden></div>
+    <div id="view" tabindex="-1">
+      <div class="loading" role="status">Reading local activity…</div>
+    </div>
+    <p id="status" role="status" class="sr"></p>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Clear saved data?</h2>
+    <p>This permanently removes QuotaTruth’s saved history, benchmark records and generated task folders, <strong>including your answers</strong>. Original provider logs and downloaded reports stay on disk. A new scan can still read those logs.</p>
+    <form method="dialog">
+      <button autofocus>Cancel</button>
+      <button type="button" class="danger" id="confirm-clear">Clear saved data</button>
+    </form>
+  </dialog>
+  <noscript>Enable JavaScript for the local dashboard or run quotatruth audit in a terminal.</noscript>
+</body>
+</html>

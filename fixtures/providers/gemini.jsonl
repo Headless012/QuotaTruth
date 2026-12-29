@@ -1,0 +1,2 @@
+{"sessionId":"private","projectHash":"private"}
+{"id":"private","type":"gemini","timestamp":"2026-03-21T09:00:00Z","model":"gemini-2.5-pro","tokens":{"input":100,"output":25,"cached":43,"thoughts":9,"tool":4,"total":138}}

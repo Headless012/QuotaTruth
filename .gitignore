@@ -1,0 +1,11 @@
+node_modules/
+*.tgz
+*.log
+.env*
+.DS_Store
+*.sqlite*
+coverage/
+.tmp/
+.qt*/
+*.zip
+*.bak

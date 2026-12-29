@@ -1,0 +1,41 @@
+{
+  "name": "quotatruth",
+  "version": "1.0.0-rc.2",
+  "description": "Inspect coding-agent usage, investigate quota changes and grade offline tasks.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "bin": {
+    "quotatruth": "bin/quotatruth.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "web",
+    "community",
+    "docs",
+    "scripts",
+    "*.md",
+    "Demo.cmd",
+    "QuotaTruth.cmd",
+    "QuotaTruth.command",
+    "quotatruth.desktop.sh"
+  ],
+  "scripts": {
+    "start": "node bin/quotatruth.js desktop",
+    "demo": "node bin/quotatruth.js desktop --demo",
+    "test": "node --test",
+    "ui": "node scripts/browser.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "codex",
+    "claude-code",
+    "usage",
+    "quota",
+    "local-first",
+    "benchmark"
+  ]
+}
